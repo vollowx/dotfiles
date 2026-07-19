@@ -1,5 +1,9 @@
 return {
   {
+    src = 'https://github.com/lluchs/vim-wren',
+  },
+
+  {
     src = 'https://github.com/nvim-treesitter/nvim-treesitter',
     version = 'main',
     data = {

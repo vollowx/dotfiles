@@ -4,9 +4,9 @@ return {
     data = {
       postload = function(_)
         vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
-        vim.keymap.set('', 'gq', function()
+        vim.keymap.set('', '<Leader>f', function()
           require('conform').format({ async = true })
-        end)
+        end, { desc = 'Format the current buffer' })
 
         require('conform').setup({
           formatters_by_ft = {

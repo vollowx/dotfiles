@@ -34,38 +34,40 @@ end
 
 -- options {{{1
 -- stylua: ignore start
-o.autowriteall   = true
-o.cursorline     = true
-o.cursorlineopt  = 'number'
-o.foldlevelstart = 99
-o.foldtext       = ''
-o.grepprg        = 'rg --vimgrep --smart-case -uu'
-o.helpheight     = 10
-o.relativenumber = true
-o.pumheight      = 16
-o.scrolloff      = 4
-o.sidescrolloff  = 8
-o.showcmd        = false
-o.showmode       = false
-o.signcolumn     = 'yes:1'
-o.splitright     = true
-o.splitbelow     = true
-o.splitkeep      = 'screen'
-o.swapfile       = false
-o.undofile       = true
-o.updatetime     = 100
-o.wrap           = false
-o.linebreak      = true
-o.smoothscroll   = true
-o.ignorecase     = true
-o.smartcase      = true
-o.conceallevel   = 2
-o.breakindent    = true
-o.smartindent    = true
-o.expandtab      = true
-o.virtualedit    = 'block'
-o.completeopt    = 'menuone,noinsert,popup'
-o.jumpoptions    = 'stack,view'
+o.autowriteall      = true
+o.cursorline        = true
+o.cursorlineopt     = 'number'
+o.foldlevelstart    = 99
+o.foldtext          = ''
+o.grepprg           = 'rg --vimgrep --smart-case -uu'
+o.helpheight        = 10
+o.relativenumber    = true
+o.pumheight         = 16
+o.scrolloff         = 4
+o.sidescrolloff     = 8
+o.showcmd           = false
+o.showmode          = false
+o.signcolumn        = 'yes:1'
+o.splitright        = true
+o.splitbelow        = true
+o.splitkeep         = 'screen'
+o.swapfile          = false
+o.undofile          = true
+o.updatetime        = 100
+o.wrap              = false
+o.linebreak         = true
+o.smoothscroll      = true
+o.ignorecase        = true
+o.smartcase         = true
+o.breakindent       = true
+o.smartindent       = true
+o.expandtab         = true
+o.virtualedit       = 'block'
+o.complete          = '.,w,b,o'
+o.completeopt       = 'menuone,popup,noselect'
+o.autocomplete      = true
+o.autocompletedelay = 300
+o.jumpoptions       = 'stack,view'
 -- stylua: ignore end
 
 o.backup = true
@@ -191,29 +193,6 @@ end, { desc = 'Close current buffer' })
 -- }}}1
 
 -- autocmds {{{1
-augroup('BigFileSettings', {
-  'BufReadPre',
-  {
-    desc = 'Set settings for large files.',
-    callback = function(info)
-      vim.b.bigfile = false
-      local stat = vim.uv.fs_stat(info.match)
-      if stat and stat.size > 524288 then
-        vim.b.bigfile = true
-        vim.opt_local.spell = false
-        vim.opt_local.swapfile = false
-        vim.opt_local.undofile = false
-        vim.opt_local.breakindent = false
-        vim.opt_local.colorcolumn = ''
-        vim.opt_local.statuscolumn = ''
-        vim.opt_local.signcolumn = 'no'
-        vim.opt_local.foldcolumn = '0'
-        vim.cmd.syntax('off')
-      end
-    end,
-  },
-})
-
 augroup('YankHighlight', {
   'TextYankPost',
   {
