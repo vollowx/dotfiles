@@ -35,13 +35,14 @@ end
 -- options {{{1
 -- stylua: ignore start
 o.autowriteall      = true
+o.background        = 'light'
 o.cursorline        = true
 o.cursorlineopt     = 'number'
 o.foldlevelstart    = 99
 o.foldtext          = ''
 o.grepprg           = 'rg --vimgrep --smart-case -uu'
 o.helpheight        = 10
-o.relativenumber    = true
+o.relativenumber    = false
 o.pumheight         = 16
 o.scrolloff         = 4
 o.sidescrolloff     = 8
@@ -65,7 +66,7 @@ o.expandtab         = true
 o.virtualedit       = 'block'
 o.complete          = '.,w,b,o'
 o.completeopt       = 'menuone,popup,noselect'
-o.autocomplete      = true
+o.autocomplete      = false -- it flashes
 o.autocompletedelay = 300
 o.jumpoptions       = 'stack,view'
 -- stylua: ignore end
@@ -132,7 +133,6 @@ g.loaded_zipPlugin         = 0
 g.mapleader = ' '
 g.maplocalleader = ' '
 
-map('n', 'q', '<Cmd>fclose<CR>', { desc = 'Close all floating windows' })
 map({ 'n', 'x' }, '-', '<Cmd>e%:p:h<CR>', { desc = 'Edit parent directory' })
 map('x', '/', '<Esc>/\\%V', { desc = 'Search within Visual selection' })
 

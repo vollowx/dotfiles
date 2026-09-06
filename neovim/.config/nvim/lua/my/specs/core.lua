@@ -10,7 +10,6 @@ return {
     src = 'https://github.com/tpope/vim-sleuth',
     data = { on = { 'BufReadPre', 'BufNewFile' } },
   },
-  { src = 'https://github.com/tpope/vim-fugitive' },
   { src = 'https://github.com/wakatime/vim-wakatime' },
   {
     src = 'https://github.com/danilamihailov/beacon.nvim',

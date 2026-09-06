@@ -1,5 +1,9 @@
 return {
   {
+    src = 'https://github.com/neogitorg/neogit',
+  },
+
+  {
     src = 'https://github.com/lewis6991/gitsigns.nvim',
     data = {
       on = 'BufReadPre',
