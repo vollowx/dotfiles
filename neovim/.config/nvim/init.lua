@@ -10,6 +10,7 @@ vim.g.has_gui = vim.g.has_ui
     vim.env.DISPLAY ~= nil
     or vim.env.WAYLAND_DISPLAY ~= nil
     or vim.env.WSL_DISTRO_NAME ~= nil
+    or vim.env.SSH_CLIENT ~= nil
   )
 -- }}}1
 
@@ -290,5 +291,5 @@ require('my.utils.pack').source('@/lua/my/specs')
 require('my.utils.pack').ensure()
 
 if vim.g.has_gui and vim.g.has_ui then
-  vim.cmd.colorscheme('modus')
+  vim.cmd.colorscheme('modus_vivendi')
 end
