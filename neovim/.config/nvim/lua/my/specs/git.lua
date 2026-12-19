@@ -1,6 +1,11 @@
 return {
   {
     src = 'https://github.com/neogitorg/neogit',
+    data = {
+      postload = function(_)
+        vim.keymap.set('n', '<Leader>g', '<Cmd>Neogit<CR>')
+      end,
+    },
   },
 
   {

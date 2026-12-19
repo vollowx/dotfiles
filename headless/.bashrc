@@ -67,26 +67,26 @@ fi
 # Halow mune fariaund
 
 greeting() {
-    local hour=$((10#$(date +%H)))
-    local period="good"
-    local face="( ._.)/"
+    local hour period face="( ._.)/"
+    printf -v hour '%(%H)T' -1
+    hour=$((10#$hour))
 
-    if [ "$hour" -ge 5 ] && [ "$hour" -lt 12 ]; then
+    if (( hour >= 5 && hour < 12 )); then
         period="morning"
-    elif [ "$hour" -ge 12 ] && [ "$hour" -lt 18 ]; then
+    elif (( hour >= 12 && hour < 18 )); then
         period="afternoon"
-    elif [ "$hour" -ge 18 ] && [ "$hour" -lt 22 ]; then
+    elif (( hour >= 18 && hour < 22 )); then
         period="evening"
     else
         period="night"
         face="(-_-)zZ"
     fi
 
-    echo "$face  good $period, $USER"
+    printf '%s  good %s, %s\n' "$face" "$period" "$USER"
 }
 
 _clear_and_greet() {
-    clear
+    printf '\e[2J\e[H'
     greeting
 }
 bind -x '"\C-l": _clear_and_greet'
