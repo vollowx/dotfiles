@@ -7,6 +7,36 @@ local groupid = vim.api.nvim_create_augroup('StatusLine', {})
 
 _G._statusline = {}
 
+local is_remote = vim.env.NVIM_APPNAME == 'nvim-remote'
+local hostname = utils.stl.escape(vim.fn.hostname())
+
+---Return whether a window is at bottom-left pos
+---@param winid integer?
+---@return boolean
+local function is_win_at_bottom_left(winid)
+  if vim.o.laststatus == 3 then
+    return true
+  end
+  if not winid then
+    winid = vim.api.nvim_get_current_win()
+  end
+  if not winid or not vim.api.nvim_win_is_valid(winid) then
+    return false
+  end
+  local tabnr =
+    vim.api.nvim_tabpage_get_number(vim.api.nvim_win_get_tabpage(winid))
+  local node = vim.fn.winlayout(tabnr)
+  while node and node[1] ~= 'leaf' do
+    local children = node[2]
+    if not children or #children == 0 then
+      return false
+    end
+    -- 'row' splits side-by-side (take leftmost); 'col' stacks vertically (take bottommost)
+    node = node[1] == 'row' and children[1] or children[#children]
+  end
+  return node ~= nil and node[2] == winid
+end
+
 ---@param len integer
 ---@param text string
 ---@return string
@@ -63,6 +93,16 @@ local modes = {
 ---@return string
 function _G._statusline.mode()
   return string.format('<%s>   ', modes[vim.fn.mode()])
+end
+
+---Get remote hostname
+---@return string
+function _G._statusline.remote()
+  if not is_remote or not is_win_at_bottom_left() then
+    return ''
+  end
+
+  return utils.stl.hl(string.format(' @%s ', hostname), 'StatusLineRemote')
 end
 
 ---Get window scroll percentage
@@ -273,6 +313,7 @@ end
 ---Statusline components
 ---@type table<string, string>
 local components = {
+  remote       = [[%{%v:lua.require'emoline'.remote()%}]],
   mode         = [[%{%v:lua.require'emoline'.mode()%}]],
   state        = [[%{%v:lua.require'emoline'.state()%}]],
   fname        = [[%{%v:lua.require'emoline'.fname()%}]],
@@ -287,6 +328,7 @@ local components = {
 -- stylua: ignore end
 
 local stl = table.concat({
+  components.remote,
   components.padding,
   components.state,
   components.fname,
@@ -300,6 +342,7 @@ local stl = table.concat({
 })
 
 local stl_nc = table.concat({
+  components.remote,
   components.padding,
   components.state,
   components.fname,
