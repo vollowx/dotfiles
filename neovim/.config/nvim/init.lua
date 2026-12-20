@@ -6,16 +6,13 @@ require('vim._core.ui2').enable({ enable = true })
 -- global variables {{{1
 vim.g.has_ui = #vim.api.nvim_list_uis() > 0
 vim.g.has_gui = vim.g.has_ui
-  and (
-    vim.env.DISPLAY ~= nil
-    or vim.env.WAYLAND_DISPLAY ~= nil
-    or vim.env.WSL_DISTRO_NAME ~= nil
-    or vim.env.SSH_CLIENT ~= nil
-  )
+  and (vim.env.DISPLAY ~= nil or vim.env.WAYLAND_DISPLAY ~= nil)
+vim.g.is_in_wsl = vim.env.WSL_DISTRO_NAME ~= nil
+vim.g.is_in_ssh = vim.env.SSH_CLIENT ~= nil
 -- }}}1
 
 -- helpers {{{1
-local o = vim.opt
+local o = vim.o
 local g = vim.g
 local map = vim.keymap.set
 local autocmd = vim.api.nvim_create_autocmd
@@ -73,14 +70,30 @@ o.jumpoptions       = 'stack,view'
 -- stylua: ignore end
 
 o.backup = true
-o.backupdir:remove('.')
+vim.opt.backupdir:remove('.')
 
-o.clipboard:append('unnamedplus')
+if g.is_in_wsl then
+  local win32yank = 'win32yank.exe'
+  vim.g.clipboard = {
+    name = 'win32yank',
+    copy = {
+      ['+'] = { win32yank, '-i', '--crlf' },
+      ['*'] = { win32yank, '-i', '--crlf' },
+    },
+    paste = {
+      ['+'] = { win32yank, '-o', '--lf' },
+      ['*'] = { win32yank, '-o', '--lf' },
+    },
+    cache_enabled = 0,
+  }
+end
 
-o.diffopt:append({
-  'algorithm:histogram',
-  'indent-heuristic',
-})
+vim.schedule(function()
+  vim.opt.clipboard:append('unnamedplus')
+end)
+
+vim.opt.diffopt:append('algorithm:histogram')
+vim.opt.diffopt:append('indent-heuristic')
 
 o.gcr = {
   'i-c-ci-ve:blinkoff500-blinkon500-block-TermCursor',
@@ -90,27 +103,16 @@ o.gcr = {
 }
 
 o.list = true
-o.listchars = {
-  tab = '→ ',
-  trail = '·',
-}
-o.fillchars = {
-  fold = ' ',
-  foldsep = ' ',
-  eob = ' ',
-}
+o.listchars = 'tab:→ ,trail:·'
+o.fillchars = 'fold: ,foldsep: ,eob: '
 
 if g.has_gui then
-  o.listchars:append({ nbsp = '·' })
-  o.fillchars:append({
-    foldopen = '',
-    foldclose = '',
-    diff = '╱',
-  })
+  o.listchars = o.listchars .. ',nbsp:·'
+  o.fillchars = o.fillchars .. ',foldopen:+,foldclose:-,diff:╱'
 end
 
-o.shortmess:append('I')
-o.shortmess:remove('l')
+vim.opt.shortmess:append('I')
+vim.opt.shortmess:remove('l')
 
 -- Netrw settings
 g.netrw_banner = 0
@@ -247,7 +249,7 @@ augroup('AutoCwd', {
         if
           not vim.api.nvim_buf_is_valid(buf)
           or not vim.api.nvim_win_is_valid(win)
-          or not vim.api.nvim_win_get_buf(win) == buf
+          or vim.api.nvim_win_get_buf(win) ~= buf
         then
           return
         end
@@ -290,6 +292,6 @@ require('my.core.diagnostic')
 require('my.utils.pack').source('@/lua/my/specs')
 require('my.utils.pack').ensure()
 
-if vim.g.has_gui and vim.g.has_ui then
+if vim.g.has_gui or vim.g.is_in_wsl or vim.g.is_in_ssh then
   vim.cmd.colorscheme('modus_vivendi')
 end

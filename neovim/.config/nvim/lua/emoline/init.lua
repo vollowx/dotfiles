@@ -273,13 +273,13 @@ end
 ---Statusline components
 ---@type table<string, string>
 local components = {
-  mode         = [[%{%v:lua.require'my.plugin.emoline'.mode()%}]],
-  state        = [[%{%v:lua.require'my.plugin.emoline'.state()%}]],
-  fname        = [[%{%v:lua.require'my.plugin.emoline'.fname()%}]],
-  info         = [[%{%v:lua.require'my.plugin.emoline'.info(v:false)%}]],
-  info_nc      = [[%{%v:lua.require'my.plugin.emoline'.info(v:true)%}]],
-  win_scroll   = [[%{%v:lua.require'my.plugin.emoline'.win_scroll()%}]],
-  pos          = [[%{%v:lua.require'my.plugin.emoline'.pos()%}]],
+  mode         = [[%{%v:lua.require'emoline'.mode()%}]],
+  state        = [[%{%v:lua.require'emoline'.state()%}]],
+  fname        = [[%{%v:lua.require'emoline'.fname()%}]],
+  info         = [[%{%v:lua.require'emoline'.info(v:false)%}]],
+  info_nc      = [[%{%v:lua.require'emoline'.info(v:true)%}]],
+  win_scroll   = [[%{%v:lua.require'emoline'.win_scroll()%}]],
+  pos          = [[%{%v:lua.require'emoline'.pos()%}]],
   align        = [[%=]],
   padding      = [[ ]],
   truncate     = [[%<]],

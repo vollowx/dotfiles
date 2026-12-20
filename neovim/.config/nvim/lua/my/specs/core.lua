@@ -10,7 +10,10 @@ return {
     src = 'https://github.com/tpope/vim-sleuth',
     data = { on = { 'BufReadPre', 'BufNewFile' } },
   },
-  { src = 'https://github.com/wakatime/vim-wakatime' },
+  {
+    src = 'https://github.com/wakatime/vim-wakatime',
+    data = { on = { 'CursorHold', 'CursorHoldI' } },
+  },
   {
     src = 'https://github.com/danilamihailov/beacon.nvim',
     data = {
@@ -19,4 +22,6 @@ return {
       end
     },
   },
+
+  { src = 'https://github.com/dstein64/vim-startuptime' },
 }

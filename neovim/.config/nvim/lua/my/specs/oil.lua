@@ -1,7 +1,6 @@
 return {
   {
     -- TODO: `:help dir` might replace this
-    -- TODO: newest Neovim breaks this, adding something like \033 before entries
     src = 'https://github.com/stevearc/oil.nvim',
     data = {
       init = function()

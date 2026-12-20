@@ -102,6 +102,10 @@
       "rev": "be69bff86754b1aa5adcbb527d7fcd1635a84080",
       "src": "https://github.com/tpope/vim-sleuth"
     },
+    "vim-startuptime": {
+      "rev": "b2de50f190c8139d70d36d82157dd9c1a8212579",
+      "src": "https://github.com/dstein64/vim-startuptime"
+    },
     "vim-surround": {
       "rev": "3d188ed2113431cf8dac77be61b842acb64433d9",
       "src": "https://github.com/tpope/vim-surround"
